@@ -1,0 +1,19 @@
+// =====================================================================
+// JollyRx Plant Vault — confidentiality guard
+// Paste in: Plant_Vault form → Actions → On Load
+// =====================================================================
+// Banner + sensible defaults. Real enforcement is done with access
+// permissions (app never published publicly; confidential columns can be
+// split into a 1:1 companion form shared only with a compliance role —
+// see 01-BUILD-STEPS.md Step 7).
+
+info "JollyRx Plant Vault: CONFIDENTIAL DATA. Real plant names, addresses and license numbers must never leave this app. Public surface = masked_node_id + public specs only.";
+
+if(input.plant_region == null)
+{
+	input.plant_region = "North";
+}
+if(input.moq_uom == null)
+{
+	input.moq_uom = "Tablets";
+}

@@ -1,0 +1,55 @@
+// =====================================================================
+// JollyRx Plant Vault — Masked Node ID generator
+// Paste in: Plant_Vault form → Actions → On Validate (runs before save)
+// (also works in On Add → On Success if you prefer post-save generation)
+// =====================================================================
+// Generates the PUBLIC node id from the confidential plant_region:
+//   NODE-<REGION>-<2-digit sequence>   e.g. NODE-NORTH-01, NODE-SOUTH-02
+// The sequence uses total Plant_Vault records + 1 and is collision-
+// guarded so the 3 dataset rows deterministically produce:
+//   NODE-NORTH-01, NODE-SOUTH-02, NODE-WEST-03.
+// On edit, an existing masked_node_id is preserved so updates never
+// mutate public Node IDs or reset sync_status.
+// NOTE: Deluge form-action scripts cannot declare nested functions, so
+// the zero-padding logic is inlined below instead of a helper.
+
+if(input.masked_node_id == null || input.masked_node_id.trim() == "")
+{
+	regionCode = input.plant_region;
+	if(regionCode == null || regionCode.trim() == "")
+	{
+		regionCode = "UNK";
+	}
+
+	// Sequential plant counter across the vault (01, 02, 03...)
+	existing = Plant_Vault[ID != 0];
+	seq = existing.count() + 1;
+
+	// Collision guard: if records were deleted/re-added, advance past taken ids
+	candidate = "";
+	offsets = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+	for each offset in offsets
+	{
+		trySeq = seq + offset;
+		if(trySeq < 10)
+		{
+			seqPadded = "0" + trySeq.toString();
+		}
+		else
+		{
+			seqPadded = trySeq.toString();
+		}
+		tryCandidate = "NODE-" + regionCode.trim().toUpperCase() + "-" + seqPadded;
+		dupes = Plant_Vault[masked_node_id == tryCandidate];
+		if(dupes.count() == 0 && candidate == "")
+		{
+			candidate = tryCandidate;
+		}
+	}
+
+	input.masked_node_id = candidate;
+	if(input.sync_status == null || input.sync_status.trim() == "")
+	{
+		input.sync_status = "Draft";
+	}
+}

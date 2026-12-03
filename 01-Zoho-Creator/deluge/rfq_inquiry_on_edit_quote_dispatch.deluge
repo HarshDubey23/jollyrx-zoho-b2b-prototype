@@ -1,0 +1,30 @@
+// =====================================================================
+// JollyRx RFQ — quote dispatch on pipeline status change
+// Paste in: RFQ_Inquiry form → Actions → On Edit → On Success
+// =====================================================================
+// When the sourcing desk marks an inquiry "Quoted", the buyer gets a
+// commercial-terms email. NO plant identity, address or license info is
+// ever included - site documents are shared only under an executed NDA.
+
+if(input.status == "Quoted" && old.status != "Quoted")
+{
+	buyerName = ifnull(input.buyer_name, "Buyer");
+	uom = ifnull(input.target_uom, "");
+	qtyStr = ifnull(input.target_quantity, 0).toString();
+	subject = "JollyRx RFQ " + input.node_id + " — Quotation ready (buyer verification completed)";
+	message = "Dear " + buyerName + ",<br><br>";
+	message = message + "Thank you for your Request for Quote on <b>" + input.node_id + "</b>. ";
+	message = message + "Target quantity: " + qtyStr + " " + uom + ".<br><br>";
+	message = message + "Your quotation for this masked formulation node is attached/ready in your account. ";
+	message = message + "It contains commercial terms only.<br><br>";
+	message = message + "<b>Confidentiality notice:</b> manufacturing site identity, addresses and license documents are shared strictly after an executed NDA and quality/audit agreement. ";
+	message = message + "No public JollyRx surface ever displays this information.<br><br>";
+	message = message + "Regards,<br>JollyRx Contract Manufacturing Desk";
+	sendmail
+	[
+		from : zoho.adminuserid
+		to : input.buyer_email
+		subject : subject
+		message : message
+	]
+}

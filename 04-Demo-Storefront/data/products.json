@@ -1,0 +1,39 @@
+{
+  "catalog": "CDMO Formulations",
+  "notice": "Fictional masked dataset. Only these fields are publishable on the storefront (masking invariant). Confidential plant data lives only in Zoho Creator.",
+  "products": [
+    {
+      "node_id": "NODE-NORTH-01",
+      "region": "North India",
+      "molecule": "Paracetamol IP",
+      "strength": "650 mg",
+      "dosage_form": "Tablets",
+      "certifications": ["WHO-GMP", "Schedule M"],
+      "moq": 500000,
+      "moq_uom": "Tablets",
+      "capacity": "120 MT / year"
+    },
+    {
+      "node_id": "NODE-SOUTH-02",
+      "region": "South India",
+      "molecule": "Amoxicillin + Clavulanic Acid",
+      "strength": "500 mg + 125 mg",
+      "dosage_form": "Capsules",
+      "certifications": ["WHO-GMP", "Schedule M"],
+      "moq": 200000,
+      "moq_uom": "Capsules",
+      "capacity": "80 MT / year"
+    },
+    {
+      "node_id": "NODE-WEST-03",
+      "region": "West India",
+      "molecule": "Azithromycin",
+      "strength": "200 mg / 5 ml",
+      "dosage_form": "Oral Suspension (Dry Syrup)",
+      "certifications": ["WHO-GMP", "Schedule M"],
+      "moq": 50000,
+      "moq_uom": "Bottles",
+      "capacity": "1.2 M bottles / year"
+    }
+  ]
+}

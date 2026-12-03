@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JollyRx — B2B Pharma Contract Manufacturing (Masked Node Network)</title>
+<meta name="description" content="JollyRx B2B CDMO marketplace: WHO-GMP certified formulation nodes, quote-only procurement, zero manufacturing site exposure." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="demo-banner">
+  <span><span class="banner-dot" aria-hidden="true"></span><b>B2B Storefront Preview</b> — Mirrors the Zoho Commerce customization. Configure your Zoho Flow webhook in <code>js/app.js</code> to log RFQs directly into Zoho Creator.</span>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark">JR</span>
+      <span class="brand-text">Jolly<b>Rx</b><small>Contract Manufacturing Network</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#catalog">Formulation Nodes</a>
+      <a href="#rfqlog">RFQ Log</a>
+      <a href="#compliance">Masking &amp; Compliance</a>
+      <a href="#contact">Sourcing Desk</a>
+    </nav>
+    <div class="header-cta">
+      <span class="pill pill-dark">
+        <span class="pill-dot" aria-hidden="true"></span>
+        B2B Only · Quote on Request
+      </span>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">B2B PHARMA CDMO NETWORK</p>
+      <h1>Contract manufacturing capacity,<br /><span class="accent">identities protected by design.</span></h1>
+      <p class="lead">
+        Qualified buyers evaluate formulation nodes by molecule, dosage form, regulatory certification, and MOQ —
+        while plant names, factory addresses, and license numbers stay sealed in the internal Zoho Creator vault.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">Browse Formulation Nodes</a>
+        <a class="btn btn-ghost" href="#compliance">How Masking Works</a>
+      </div>
+      <div class="hero-meta">
+        <span>WHO-GMP Certified Partners</span>
+        <span>Schedule M Compliant</span>
+        <span>NDA-Gated Site Disclosure</span>
+      </div>
+    </div>
+
+    <div class="hero-vault" aria-hidden="true">
+      <div class="vault-card vault-conf">
+        <div class="vault-head">
+          <p class="vault-title">Ring 1 · Zoho Creator (Internal Vault)</p>
+          <span class="vault-badge vault-badge-sealed">Sealed</span>
+        </div>
+        <div class="vault-rows">
+          <p class="vault-line"><span>Real Plant Name</span><b>Confidential · Redacted</b></p>
+          <p class="vault-line"><span>Factory Address</span><b>Confidential · Redacted</b></p>
+          <p class="vault-line"><span>Drug License No.</span><b>Confidential · Redacted</b></p>
+        </div>
+        <p class="vault-note">Never published publicly · Role-restricted access</p>
+      </div>
+
+      <div class="vault-arrow">
+        <span class="bridge-pill">↓ Deluge One-Way Masking Sync</span>
+      </div>
+
+      <div class="vault-card vault-pub">
+        <div class="vault-head">
+          <p class="vault-title">Ring 3 · Zoho Commerce (Public Catalog)</p>
+          <span class="vault-badge vault-badge-live">Masked Public</span>
+        </div>
+        <div class="vault-nodes">
+          <div class="vault-node-row"><span class="mono">NODE-NORTH-01</span><small>Tablets · WHO-GMP</small></div>
+          <div class="vault-node-row"><span class="mono">NODE-SOUTH-02</span><small>Capsules · WHO-GMP</small></div>
+          <div class="vault-node-row"><span class="mono">NODE-WEST-03</span><small>Oral Susp. · Schedule M</small></div>
+        </div>
+        <p class="vault-note">Zero retail pricing · Zero cart · RFQ write-back only</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trustbar">
+  <div class="wrap trust-row">
+    <span class="trust-item">WHO-GMP Verified</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">Schedule M Compliant</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">NABL-Backed QC</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">Batch-Locked MOQ</span>
+    <span class="trust-sep"></span>
+    <span class="trust-item">NDA-Gated Export Desk</span>
+  </div>
+</section>
+
+<main id="catalog" class="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">PUBLIC CATALOG</p>
+        <h2>Formulation Nodes</h2>
+        <p class="section-sub">
+          Only masked Node IDs and technical specifications are exposed — retail pricing and shopping carts are disabled.
+          Select any formulation node to submit a verified Request for Quote.
+        </p>
+      </div>
+      <div class="filters" id="filters" aria-label="Catalog filters">
+        <button type="button" class="chip chip-on" data-filter="all">All Forms</button>
+        <button type="button" class="chip" data-filter="Tablets">Tablets</button>
+        <button type="button" class="chip" data-filter="Capsules">Capsules</button>
+        <button type="button" class="chip" data-filter="Oral Suspension (Dry Syrup)">Oral Suspension</button>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</main>
+
+<section class="rfqlog" id="rfqlog">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">WRITE-BACK PROOF</p>
+        <h2>RFQ Log — Mapped to Node IDs</h2>
+        <p class="section-sub">
+          In production, every storefront RFQ routes through Zoho Flow into Zoho Creator form <b>RFQ_Inquiry</b> mapped to its Node ID.
+          In this preview, submissions are logged locally below so you can inspect the exact payload.
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearLog">Clear Demo Log</button>
+    </div>
+    <div class="logtable-wrap">
+      <table class="logtable" id="logTable">
+        <thead>
+          <tr>
+            <th>Node ID</th>
+            <th>Buyer</th>
+            <th>Target Qty</th>
+            <th>Logged At (UTC)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="logBody">
+          <tr class="log-empty"><td colspan="5">No RFQs yet — select any formulation node above and submit the Request Quote form to see live Node ID mapping.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="compliance" id="compliance">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">PRIVACY ENGINEERING</p>
+        <h2>How Data Masking Works</h2>
+      </div>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <span class="comp-step">01</span>
+        <h3>Sealed Internal Vault</h3>
+        <p>Real plant names, factory addresses, license numbers, and regulator records stay strictly inside Zoho Creator with private role-restricted access.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-step">02</span>
+        <h3>One-Way Deluge Masking</h3>
+        <p>Deterministic Deluge scripting generates <code>NODE-&lt;REGION&gt;-NN</code> IDs and publishes only masked public specs to Zoho Commerce.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-step">03</span>
+        <h3>Quote-Only Storefront</h3>
+        <p>Retail pricing and Add to Cart actions are disabled at platform level and suppressed in CSS, replaced by a validated B2B RFQ modal.</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-step">04</span>
+        <h3>Verified NDA Disclosure</h3>
+        <p>Every inquiry logs back to Zoho Creator under the exact Node ID. Site identity documents are shared only after buyer verification and NDA execution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-text">Jolly<b>Rx</b></p>
+      <p class="foot-note">B2B pharmaceutical contract manufacturing marketplace prototype. Fictional dataset used for demonstration — all plants, licenses, and buyer contacts are synthetic.</p>
+    </div>
+    <div>
+      <p class="foot-head">Sourcing Desk</p>
+      <p class="foot-note">rfq@jollyrx.example<br />+91-XXXXX-XXXXX (demo)</p>
+    </div>
+    <div>
+      <p class="foot-head">Confidentiality Guarantee</p>
+      <p class="foot-note">Plant names, factory addresses, and drug licenses are never exposed on public surfaces. Buyer verification and executed NDA required prior to site disclosure.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- RFQ modal -->
+<div class="jrx-rfq-overlay" id="jrx-rfq-overlay" aria-hidden="true">
+  <div class="jrx-rfq-modal" role="dialog" aria-modal="true" aria-labelledby="jrx-modal-title">
+    <button type="button" class="jrx-rfq-close" id="jrx-rfq-close" aria-label="Close">&times;</button>
+    <div id="jrx-rfq-formwrap">
+      <h3 id="jrx-modal-title">Request Quote (RFQ)</h3>
+      <div class="jrx-rfq-node" id="jrx-modal-node">NODE</div>
+      <p class="jrx-rfq-sub">
+        B2B procurement only. Provide your target quantity and our sourcing desk will respond with commercial terms after buyer verification.
+      </p>
+      <div class="jrx-rfq-field">
+        <label for="jrx-bname">Buyer Name <span class="jrx-req">*</span></label>
+        <input type="text" id="jrx-bname" maxlength="80" placeholder="Full name" />
+      </div>
+      <div class="jrx-rfq-field">
+        <label for="jrx-bemail">Business Email <span class="jrx-req">*</span></label>
+        <input type="email" id="jrx-bemail" maxlength="120" placeholder="name@company.com" />
+      </div>
+      <div class="jrx-rfq-row">
+        <div class="jrx-rfq-field">
+          <label for="jrx-bcompany">Company</label>
+          <input type="text" id="jrx-bcompany" maxlength="120" placeholder="Company / trading name" />
+        </div>
+        <div class="jrx-rfq-field">
+          <label for="jrx-bcountry">Country</label>
+          <select id="jrx-bcountry">
+            <option value="">Select</option>
+            <option>India</option><option>UAE</option><option>Saudi Arabia</option>
+            <option>Kenya</option><option>Nigeria</option><option>Philippines</option>
+            <option>Vietnam</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="jrx-rfq-row">
+        <div class="jrx-rfq-field">
+          <label for="jrx-qty">Target Quantity <span class="jrx-req">*</span></label>
+          <input type="number" id="jrx-qty" min="1" step="1" placeholder="e.g. 250000" />
+        </div>
+        <div class="jrx-rfq-field">
+          <label for="jrx-uom">Unit</label>
+          <select id="jrx-uom">
+            <option>Tablets</option><option>Capsules</option><option>Bottles</option>
+            <option>Vials</option><option>Units</option>
+          </select>
+        </div>
+      </div>
+      <div class="jrx-rfq-field">
+        <label for="jrx-msg">Message (optional)</label>
+        <textarea id="jrx-msg" rows="2" maxlength="500" placeholder="Packaging, regulatory paperwork, delivery port..."></textarea>
+      </div>
+      <div class="jrx-rfq-error" id="jrx-err" role="alert"></div>
+      <button type="button" class="jrx-rfq-submit" id="jrx-submit">Submit RFQ</button>
+      <p class="jrx-rfq-privacy">
+        Privacy: manufacturing plant names, addresses, and license numbers are never displayed on this storefront. Inquiries log against the masked Node ID only; site documents require an executed NDA.
+      </p>
+    </div>
+    <div class="jrx-rfq-success" id="jrx-success">
+      <div class="jrx-tick">&#10003;</div>
+      <h4>RFQ Received</h4>
+      <p id="jrx-success-copy">Your inquiry has been routed to the JollyRx sourcing desk. Expect contact from our team after buyer verification (typically 1 business day).</p>
+      <p id="jrx-success-mode"></p>
+      <span class="jrx-ref" id="jrx-ref"></span>
+      <p><button type="button" class="jrx-rfq-submit" id="jrx-done" style="margin-top:14px;">Done</button></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

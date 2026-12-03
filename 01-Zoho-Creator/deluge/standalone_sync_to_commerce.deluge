@@ -1,0 +1,135 @@
+// =====================================================================
+// JollyRx — publish/update a MASKED formulation in Zoho Commerce
+// Standalone function: syncPlantToCommerce(plantId)   [argument: number]
+// Called from the "Sync to Commerce" button on Plant_Vault with:
+//     syncPlantToCommerce(input.ID);
+// =====================================================================
+// SECURITY INVARIANT: this function references ONLY masked/public fields.
+// real_plant_name, factory_address, license_number, regulator are NEVER
+// read here, so they structurally cannot leak into Commerce.
+
+// Prereqs:
+// 1. In Zoho Commerce create category "CDMO Formulations" and paste its
+//    numeric id below (Commerce admin → Categories → copy id from URL).
+categoryId = "REPLACE_WITH_CATEGORY_ID";
+
+// 2. Copy your Zoho Commerce Organization ID (Commerce admin → Settings →
+//    Organization Profile, or from the admin URL) and paste below.
+//    Required by Commerce REST API header X-com-zoho-store-organizationid.
+orgId = "REPLACE_WITH_COMMERCE_ORG_ID";
+
+// 3. Create an OAuth connection in Creator:
+//    App Settings → Connections → Add Connection → Zoho OAuth
+//    scopes: ZohoCommerce.items.CREATE, ZohoCommerce.items.UPDATE (or ZohoCommerce.items.ALL)
+//    connection name must be exactly: commerce_conn
+//
+// 4. Data center note: if using India DC (zoho.in), change commerce.zoho.com
+//    below to commerce.zoho.in.
+
+plant = Plant_Vault[ID == plantId];
+if(plant.count() == 0)
+{
+	info "syncPlantToCommerce: no Plant_Vault record with ID " + plantId;
+	return;
+}
+
+// Format Checkbox list cleanly as "WHO-GMP, Schedule M"
+certStr = "";
+if(plant.certifications != null)
+{
+	for each certItem in plant.certifications
+	{
+		if(certStr != "")
+		{
+			certStr = certStr + ", ";
+		}
+		certStr = certStr + certItem.toString();
+	}
+}
+if(certStr == "")
+{
+	certStr = "WHO-GMP, Schedule M";
+}
+
+// PUBLIC description — identical wording to 00-Overview/04-commerce-product-content.csv
+shortDesc = "Dosage Form: " + plant.dosage_form + " (" + plant.molecule + " " + plant.strength + ") | Certifications: " + certStr + " | MOQ: " + plant.moq.toString() + " " + plant.moq_uom;
+desc = "Masked CDMO formulation listing. Plant identity, address and license details are withheld until buyer verification and executed NDA. ";
+desc = desc + "Dosage Form: " + plant.dosage_form + " (" + plant.molecule + " " + plant.strength + "). ";
+desc = desc + "Certifications: " + certStr + ". ";
+desc = desc + "MOQ: " + plant.moq.toString() + " " + plant.moq_uom + ". ";
+desc = desc + "Procurement model: Quote on Request (RFQ) - no retail pricing is published. Submit an RFQ with your target quantity and our sourcing desk responds with a verified quotation.";
+
+// Build API body per Zoho Commerce API:
+// POST https://commerce.zoho.com/store/api/v1/products  (scope ZohoCommerce.items.CREATE)
+// PUT  https://commerce.zoho.com/store/api/v1/products/{product_id} (scope ZohoCommerce.items.UPDATE)
+// Docs: https://www.zoho.com/commerce/api/create-a-product-with-variant.html
+variant = Map();
+variant.put("rate", "1");            // placeholder rate; price is hidden in storefront by settings + CSS
+variant.put("initial_stock", "999");
+variant.put("sku", plant.masked_node_id);
+
+variantsList = List();
+variantsList.add(variant);
+
+tag1 = Map();
+tag1.put("tag_name", "quote-only");
+tag2 = Map();
+tag2.put("tag_name", "cdmo");
+tagsList = List();
+tagsList.add(tag1);
+tagsList.add(tag2);
+
+payload = Map();
+payload.put("name", plant.masked_node_id);            // product name IS the node id
+payload.put("url", plant.masked_node_id.toLowerCase());
+payload.put("category_id", categoryId);
+payload.put("status", "active");
+payload.put("show_in_storefront", true);
+payload.put("seo_title", plant.masked_node_id + " | " + plant.molecule + " " + plant.strength + " " + plant.dosage_form + " | B2B CDMO (Quote on Request)");
+payload.put("brand", "JollyRx Network");
+payload.put("tags", tagsList);
+payload.put("product_short_description", shortDesc);
+payload.put("product_description", desc);
+payload.put("variants", variantsList);
+
+reqHeaders = Map();
+reqHeaders.put("Content-Type", "application/json");
+reqHeaders.put("X-com-zoho-store-organizationid", orgId);
+
+existingPid = ifnull(plant.commerce_product_id, "").trim();
+if(existingPid != "")
+{
+	apiUrl = "https://commerce.zoho.com/store/api/v1/products/" + existingPid;
+	apiMethod = PUT;
+}
+else
+{
+	apiUrl = "https://commerce.zoho.com/store/api/v1/products";
+	apiMethod = POST;
+}
+
+resp = invokeurl
+[
+	url : apiUrl
+	type : apiMethod
+	parameters : payload.toString()
+	headers : reqHeaders
+	connection : "commerce_conn"
+];
+info resp;
+
+// Store the returned product_id for future updates.
+returnedProduct = resp.get("product");
+if(returnedProduct != null)
+{
+	pid = returnedProduct.get("product_id");
+	if(pid == null)
+	{
+		pid = returnedProduct.get("id");
+	}
+	if(pid != null)
+	{
+		plant.sync_status = "Synced to Commerce";
+		plant.commerce_product_id = pid.toString();
+	}
+}

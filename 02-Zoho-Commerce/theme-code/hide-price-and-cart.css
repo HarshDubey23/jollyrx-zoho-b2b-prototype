@@ -1,0 +1,109 @@
+/* =====================================================================
+   JollyRx B2B storefront overrides — hide ALL retail pricing & cart UX
+   Layer 2 of 3: Layer 1 = native "Hide Price"/"Hide Add to Cart" settings
+   (Commerce Preferences → Quote Request tab). Layer 3 = no retail journey.
+   Paste into: Theme Settings → Custom CSS, or the Custom CSS editor, or
+   a <style> block in Settings → Code Snippets (footer).
+   Theme class names vary — verify with DevTools and append selectors
+   (recipe in 01-BUILD-STEPS.md Step 7).
+   ===================================================================== */
+
+/* 1. Prices — anywhere on the storefront (standard + Zoho Commerce zs-* / data-zs-*) */
+.product-price,
+.product__price,
+.price-display,
+.price-box,
+.price,
+.amount,
+.zc_product_price,
+.zs-product-price,
+.theme-product-price,
+[data-zs-pricings],
+[data-zs-product-price],
+[data-zs-selling-price],
+[data-zs-label-price],
+span[class*="price" i],
+div[class*="price" i] {
+	display: none !important;
+	visibility: hidden !important;
+}
+
+/* 2. Add to cart / buy now / quantity actions */
+button[class*="add-to-cart" i],
+a[class*="add-to-cart" i],
+button[class*="buynow" i],
+button[class*="buy-now" i],
+button[class*="buy_now" i],
+button[class*="cart" i].btn,
+.add-to-cart,
+.buy-now,
+.zs-add-to-cart,
+.theme-add-to-cart,
+.theme-product-add-to-cart,
+[data-zs-add-to-cart],
+[data-zs-quantity],
+[data-zs-quantity-container],
+.product-actions .cart-actions,
+form[action*="cart" i] {
+	display: none !important;
+}
+
+/* 3. Header cart icon / mini cart / cart pages */
+.cart-icon,
+.cart-button,
+.zs-cart-icon,
+.theme-cart-icon,
+[data-zs-view-cart],
+[data-zs-cart-count],
+[data-zs-cart],
+[class*="cart-count"],
+a[href*="/cart"],
+header a[href*="cart" i] {
+	display: none !important;
+}
+
+/* 4. Retail checkout surfaces (defensive) */
+body[class*="checkout" i],
+.checkout-page {
+	display: none !important;
+}
+
+/* 5. Replace hidden price area with a quote-only note (rendered by CSS
+      after the product title; the RFQ popup JS adds the live node id) */
+.jrx-quote-note {
+	display: inline-block !important;
+	margin: 6px 0 10px 0;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: #0b6b5f;
+	background: #e6f7f4;
+	border: 1px solid #b8e6de;
+	border-radius: 999px;
+}
+
+/* 6. Floating RFQ trigger (injected by rfq-popup.js) */
+.jrx-rfq-fab {
+	position: fixed !important;
+	right: 22px;
+	bottom: 22px;
+	z-index: 99990;
+	background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+	color: #ffffff !important;
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+	font-weight: 700;
+	font-size: 14px;
+	padding: 13px 22px;
+	border-radius: 999px;
+	box-shadow: 0 12px 28px rgba(4, 40, 34, 0.42);
+	cursor: pointer;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	text-decoration: none !important;
+	transition: transform 0.15s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+.jrx-rfq-fab:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.07);
+	box-shadow: 0 16px 34px rgba(4, 40, 34, 0.5);
+}

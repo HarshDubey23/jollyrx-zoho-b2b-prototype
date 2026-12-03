@@ -1,0 +1,261 @@
+/* =====================================================================
+   JollyRx RFQ popup — modal styling (B2B, quote-only look)
+   Injected together with rfq-popup.js (theme custom section or footer
+   code snippets). Self-contained: all classes namespaced .jrx-*
+   ===================================================================== */
+
+@keyframes jrxModalIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -48%) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
+
+.jrx-rfq-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(3, 9, 17, 0.72);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	z-index: 99999;
+	display: none;
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+.jrx-rfq-overlay.jrx-open {
+	display: block;
+}
+
+.jrx-rfq-modal {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: min(460px, calc(100vw - 28px));
+	max-height: calc(100vh - 36px);
+	overflow-y: auto;
+	background: #ffffff;
+	color: #0f172a;
+	border-radius: 16px;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow: 0 28px 72px rgba(2, 10, 20, 0.5);
+	padding: 28px 26px 24px 26px;
+	box-sizing: border-box;
+	animation: jrxModalIn 0.18s ease-out;
+}
+
+.jrx-rfq-modal h3 {
+	margin: 0 0 4px 0;
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	color: #0b1f33;
+}
+.jrx-rfq-node {
+	display: inline-block;
+	font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: #0b6b5f;
+	background: #e6f7f4;
+	border: 1px solid #99e2d6;
+	border-radius: 7px;
+	padding: 4px 10px;
+	margin: 6px 0 4px 0;
+}
+.jrx-rfq-sub {
+	margin: 8px 0 16px 0;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: #475569;
+}
+.jrx-rfq-field {
+	margin-bottom: 13px;
+}
+.jrx-rfq-field label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: #1e293b;
+	margin-bottom: 5px;
+}
+.jrx-rfq-field label span.jrx-req {
+	color: #dc2626;
+}
+.jrx-rfq-field input,
+.jrx-rfq-field select,
+.jrx-rfq-field textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: 14px;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 9px;
+	background: #f8fafc;
+	color: #0f172a;
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.jrx-rfq-field input:focus,
+.jrx-rfq-field select:focus,
+.jrx-rfq-field textarea:focus {
+	background: #ffffff;
+	border-color: #0d9488;
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+}
+.jrx-rfq-field input.jrx-invalid,
+.jrx-rfq-field select.jrx-invalid {
+	border-color: #dc2626;
+	background: #fef2f2;
+}
+.jrx-rfq-row {
+	display: flex;
+	gap: 12px;
+}
+.jrx-rfq-row .jrx-rfq-field {
+	flex: 1;
+}
+.jrx-rfq-error {
+	color: #dc2626;
+	font-size: 12px;
+	font-weight: 600;
+	min-height: 16px;
+	margin: 2px 0 8px 0;
+}
+.jrx-rfq-submit {
+	width: 100%;
+	background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	border: none;
+	border-radius: 10px;
+	padding: 13px 16px;
+	cursor: pointer;
+	box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.55);
+	transition: transform 0.14s ease, filter 0.16s ease;
+}
+.jrx-rfq-submit:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.06);
+}
+.jrx-rfq-submit[disabled] {
+	opacity: 0.65;
+	cursor: wait;
+	transform: none;
+}
+.jrx-rfq-close {
+	position: absolute;
+	top: 14px;
+	right: 16px;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: #f1f5f9;
+	border: none;
+	font-size: 20px;
+	line-height: 1;
+	color: #64748b;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.jrx-rfq-close:hover {
+	background: #e2e8f0;
+	color: #0f172a;
+}
+.jrx-rfq-privacy {
+	margin: 14px 0 0 0;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	font-size: 11px;
+	line-height: 1.55;
+	color: #64748b;
+}
+.jrx-rfq-success {
+	display: none;
+	text-align: center;
+	padding: 8px 0 4px 0;
+}
+.jrx-rfq-success .jrx-tick {
+	width: 56px;
+	height: 56px;
+	margin: 4px auto 14px auto;
+	border-radius: 50%;
+	background: #e6f7f4;
+	border: 1px solid #99e2d6;
+	color: #0d9488;
+	font-size: 28px;
+	line-height: 54px;
+}
+.jrx-rfq-success h4 {
+	margin: 0 0 8px 0;
+	color: #0b1f33;
+	font-size: 18px;
+	font-weight: 800;
+}
+.jrx-rfq-success p {
+	margin: 0 0 8px 0;
+	font-size: 13px;
+	color: #475569;
+	line-height: 1.58;
+}
+.jrx-rfq-success .jrx-ref {
+	font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+	font-size: 12px;
+	font-weight: 700;
+	color: #0b6b5f;
+	background: #e6f7f4;
+	border: 1px solid #99e2d6;
+	border-radius: 7px;
+	padding: 6px 12px;
+	display: inline-block;
+	margin-top: 6px;
+}
+
+/* Quote-only badge and inline CTA buttons inserted next to product titles/cards */
+.jrx-price-note-slot {
+	margin: 8px 0;
+}
+.jrx-inline-rfq-wrap {
+	margin: 12px 0 16px 0;
+}
+.jrx-inline-rfq-btn,
+.jrx-card-rfq-btn {
+	display: inline-block;
+	background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+	color: #ffffff !important;
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+	font-size: 13.5px;
+	font-weight: 700;
+	border: none;
+	border-radius: 9px;
+	padding: 11px 20px;
+	cursor: pointer;
+	text-decoration: none !important;
+	margin-top: 8px;
+	box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.5);
+	transition: transform 0.14s ease, filter 0.16s ease;
+}
+.jrx-inline-rfq-btn:hover,
+.jrx-card-rfq-btn:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.06);
+}
+
+@media (max-width: 520px) {
+	.jrx-rfq-row {
+		flex-direction: column;
+		gap: 0;
+	}
+	.jrx-rfq-modal {
+		padding: 22px 18px 18px 18px;
+	}
+}

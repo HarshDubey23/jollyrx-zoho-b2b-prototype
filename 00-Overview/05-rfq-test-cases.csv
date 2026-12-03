@@ -1,0 +1,4 @@
+rfq_case,buyer_name,buyer_email,buyer_company,buyer_country,node_id,target_quantity,target_uom,expected_outcome
+RFQ-TEST-01,Aarav Mehta,aarav.mehta@apexmedica.example.com,Apex Medica Trading LLC,UAE,NODE-NORTH-01,250000,Tablets,New record in Creator RFQ_Inquiry with node_id=NODE-NORTH-01; buyer acknowledgement email received
+RFQ-TEST-02,Sofia D'Souza,sofia.dsouza@zenithpharma.example.com,Zenith Pharma Distributors,India,NODE-SOUTH-02,400000,Capsules,New record with node_id=NODE-SOUTH-02; internal sales notification sent
+RFQ-TEST-03,Hassan Al-Rashid,hassan@medgulf-sourcing.example.com,MedGulf Sourcing FZE,UAE,NODE-WEST-03,80000,Bottles,New record with node_id=NODE-WEST-03; then set status=Quoted to demo dispatch email
