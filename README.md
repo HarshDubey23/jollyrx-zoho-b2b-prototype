@@ -4,6 +4,7 @@
 
 Prepared for: Jolly Healthcare — Full Stack Development Internship assignment (via Internshala)
 Task issued: 03 December 2026 | **Submission deadline: 05 December 2026 (IST)** — 48-hour window
+Live Static Storefront Preview: https://harshdubey23.github.io/jollyrx-zoho-b2b-prototype/
 
 ---
 
